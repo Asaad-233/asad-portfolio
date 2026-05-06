@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" x-data="portfolio()" :class="darkMode ? 'dark' : ''" :dir="lang === 'ar' ? 'rtl' : 'ltr'" x-cloak>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asaad Studio | Software Engineering</title>
+    
+    <meta name="description" content="Portfolio of Asaad Studio - Software Engineering & Game Development">
+    <meta name="author" content="Asaad">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Cairo:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: { premium: { blue: '#0A84FF', bg: '#05070a' } },
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'Cairo', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        [x-cloak] { display: none !important; }
+        html { scroll-behavior: smooth; }
+        body { -webkit-font-smoothing: antialiased; font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; overflow-x: hidden; }
+        .name-gradient { background: linear-gradient(to right, #0A84FF, #70b7ff, #0A84FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .glass-nav { backdrop-filter: blur(20px); background: rgba(255,255,255,0.8); }
+        .dark .glass-nav { background: rgba(5, 7, 10, 0.8); }
+    </style>
+</head>
+<body class="bg-[#fcfcfc] dark:bg-premium-bg text-slate-800 dark:text-slate-200 transition-colors duration-500" x-init="initPortfolio()">
+
+    <div x-show="showSplash" x-transition.opacity.duration.600ms class="fixed inset-0 z-[300] bg-black flex flex-col items-center justify-center">
+        <div class="text-4xl font-black name-gradient mb-4 uppercase tracking-tighter">ASAAD STUDIO</div>
+    </div>
+
+    <nav class="fixed top-0 w-full z-50 glass-nav border-b border-black/5 dark:border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-premium-blue rounded-xl flex items-center justify-center text-white font-black">As</div>
+                <span class="text-lg font-black dark:text-white uppercase tracking-tighter">Asaad</span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-[11px] font-bold uppercase tracking-widest opacity-60">
+                <template x-for="item in menuItems">
+                    <a :href="item.link" class="hover:text-premium-blue transition-colors" x-text="item.name[lang]"></a>
+                </template>
+                <div class="px-3 py-1 bg-premium-blue/10 text-premium-blue rounded-lg border border-premium-blue/20">
+                    <span x-text="stats[2].value"></span> <span x-text="stats[2].label[lang]"></span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3 md:gap-5">
+                <button @click="toggleLang()" class="text-[11px] font-black px-4 py-2 rounded-full border border-slate-200 dark:border-white/10 hover:bg-premium-blue hover:text-white transition-all uppercase">
+                    <span x-text="lang === 'ar' ? 'English' : 'العربية'"></span>
+                </button>
+                <button @click="toggleDarkMode()" class="text-premium-blue text-xl p-2 transition-transform hover:scale-110">
+                    <i class="fa-solid" :class="darkMode ? 'fa-sun' : 'fa-moon'"></i>
+                </button>
+                <button @click="mobileMenu = true" class="md:hidden text-2xl p-2 dark:text-white"><i class="fa-solid fa-bars-staggered"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <div x-show="mobileMenu" x-cloak class="fixed inset-0 z-[100] md:hidden">
+        <div x-show="mobileMenu" x-transition.opacity @click="mobileMenu = false" class="absolute inset-0 bg-black/80 backdrop-blur-md"></div>
+        <div x-show="mobileMenu" 
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="ltr:translate-x-full rtl:-translate-x-full"
+             x-transition:enter-end="translate-x-0"
+             class="absolute inset-y-0 ltr:right-0 rtl:left-0 w-80 bg-white dark:bg-zinc-900 shadow-2xl p-8 flex flex-col z-50">
+            <div class="flex justify-between items-center mb-10">
+                <span class="font-black text-premium-blue uppercase">Menu</span>
+                <button @click="mobileMenu = false" class="text-3xl dark:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="flex flex-col gap-6">
+                <template x-for="item in menuItems">
+                    <a :href="item.link" @click="mobileMenu = false" class="text-2xl font-bold dark:text-white hover:text-premium-blue" x-text="item.name[lang]"></a>
+                </template>
+            </div>
+        </div>
+    </div>
+
+    <main class="relative pt-20">
+        <section id="home" class="min-h-[80vh] flex items-center justify-center text-center px-6 reveal">
+            <div class="max-w-4xl">
+                <h1 class="text-5xl md:text-8xl font-black mb-8 dark:text-white uppercase tracking-tighter">Asaad <br><span class="name-gradient">Software.</span></h1>
+                <p class="text-lg md:text-2xl text-slate-500 dark:text-slate-400 max-w-2xl mx-auto mb-12" x-text="t('heroDesc')"></p>
+                <a href="#projects" class="px-12 py-5 bg-premium-blue text-white font-black rounded-2xl shadow-2xl hover:-translate-y-2 transition-all inline-block uppercase text-sm tracking-widest" x-text="t('viewWorks')"></a>
+            </div>
+        </section>
+
+        <section id="services" class="max-w-7xl mx-auto py-24 px-6 reveal">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-6xl font-black dark:text-white uppercase tracking-tighter" x-text="t('servicesTitle')"></h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <template x-for="s in services">
+                    <div class="p-10 bg-white dark:bg-white/[0.03] rounded-[3rem] border border-black/5 dark:border-white/5 hover:border-premium-blue/40 transition-all duration-500 hover:-translate-y-4">
+                        <div class="w-16 h-16 bg-premium-blue/10 text-premium-blue rounded-2xl flex items-center justify-center text-3xl mb-8">
+                            <i :class="s.icon"></i>
+                        </div>
+                        <h3 class="text-2xl font-black mb-4 dark:text-white" x-text="s.title[lang]"></h3>
+                        <p class="text-slate-500 dark:text-slate-400 leading-loose" x-text="s.desc[lang]"></p>
+                    </div>
+                </template>
+            </div>
+        </section>
+
+        <section id="projects" class="max-w-7xl mx-auto py-24 px-6 reveal">
+            <h2 class="text-4xl md:text-7xl font-black tracking-tighter mb-16 dark:text-white text-center" x-text="t('projectsTitle')"></h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <template x-for="p in projects">
+                    <div @click="selectedProject = p; showModal = true" class="group relative overflow-hidden rounded-[4rem] bg-slate-900 aspect-[16/11] cursor-pointer shadow-2xl">
+                        <img :src="p.image" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition-all duration-1000">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 p-12 flex flex-col justify-end transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                            <span class="text-premium-blue font-black text-xs uppercase mb-4" x-text="p.tag"></span>
+                            <h3 class="text-4xl font-black text-white mb-6" x-text="p.name[lang]"></h3>
+                            <button class="w-fit px-8 py-3 bg-white text-black rounded-xl font-bold text-xs uppercase hover:bg-premium-blue hover:text-white transition" x-text="t('viewCase')"></button>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </section>
+
+        <section id="contact" class="max-w-5xl mx-auto py-32 px-6 reveal text-center">
+            <h2 class="text-4xl md:text-7xl font-black mb-12 dark:text-white uppercase tracking-tighter" x-text="t('contactTitle')"></h2>
+            <a href="https://wa.me/970597792093" target="_blank" class="inline-flex items-center gap-5 p-6 md:px-12 bg-green-500/10 text-green-600 rounded-3xl hover:bg-green-500 hover:text-white transition-all duration-500">
+                <i class="fa-brands fa-whatsapp text-4xl"></i>
+                <span class="text-xl md:text-2xl font-bold" x-text="lang === 'ar' ? 'تواصل معنا الآن' : 'Get in Touch Now'"></span>
+            </a>
+        </section>
+    </main>
+
+    <div x-show="showModal" x-cloak class="fixed inset-0 z-[200] flex items-center justify-center p-4 md:p-6" x-transition.opacity>
+        <div class="absolute inset-0 bg-black/90 backdrop-blur-xl" @click="showModal = false"></div>
+        <div class="bg-white dark:bg-slate-900 w-full max-w-5xl rounded-[3.5rem] overflow-hidden shadow-2xl relative flex flex-col md:flex-row border border-white/10">
+            <button @click="showModal = false" class="absolute top-6 right-6 z-10 w-12 h-12 rounded-full bg-black/10 dark:bg-white/10 flex items-center justify-center hover:bg-red-500 transition"><i class="fa-solid fa-xmark"></i></button>
+            <div class="md:w-1/2 h-[300px] md:h-auto"><img :src="selectedProject?.image" class="w-full h-full object-cover"></div>
+            <div class="md:w-1/2 p-10 md:p-16 flex flex-col justify-center">
+                <h2 class="text-4xl font-black mb-6 dark:text-white" x-text="selectedProject?.name[lang]"></h2>
+                <p class="text-slate-500 dark:text-slate-400 mb-8" x-text="selectedProject?.longDesc[lang]"></p>
+                <a href="https://wa.me/970597792093" target="_blank" class="text-center py-5 bg-premium-blue text-white font-black rounded-2xl" x-text="lang === 'ar' ? 'اطلب الآن' : 'Order Now'"></a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="py-12 text-center opacity-30 text-[10px] font-bold uppercase tracking-[0.3em] dark:text-white">
+        &copy; 2026 Asaad Studio. All rights reserved.
+    </footer>
+
+    <script>
+        function portfolio() {
+            return {
+                darkMode: localStorage.getItem('darkMode') === 'true',
+                lang: localStorage.getItem('lang') || 'ar',
+                showSplash: true, mobileMenu: false, showModal: false, selectedProject: null,
+                menuItems: [
+                    {name: {ar: 'الرئيسية', en: 'Home'}, link: '#home'}, 
+                    {name: {ar: 'الخبرات', en: 'Services'}, link: '#services'}, 
+                    {name: {ar: 'الأعمال', en: 'Works'}, link: '#projects'}, 
+                    {name: {ar: 'تواصل', en: 'Contact'}, link: '#contact'}
+                ],
+                stats: [
+                    {label: {ar: 'مشروع', en: 'Projects'}, value: 50},
+                    {label: {ar: 'عميل', en: 'Clients'}, value: 35},
+                    {label: {ar: 'سنوات خبرة', en: 'Exp'}, value: 4},
+                    {label: {ar: 'تقنية', en: 'Techs'}, value: 12}
+                ],
+                services: [
+                    { title: {ar: 'تطوير الألعاب', en: 'Game Development'}, icon: 'fa-solid fa-gamepad', desc: {ar: 'بناء عوالم تفاعلية وألعاب موبايل بجودة عالية.', en: 'Building immersive games and interactive worlds.'} },
+                    { title: {ar: 'الذكاء الاصطناعي', en: 'AI Solutions'}, icon: 'fa-solid fa-microchip', desc: {ar: 'دمج تقنيات الذكاء الاصطناعي في أعمالك.', en: 'Integrating advanced AI into your workflow.'} },
+                    { title: {ar: 'هندسة البرمجيات', en: 'Software Eng'}, icon: 'fa-solid fa-code', desc: {ar: 'تصميم وبناء أنظمة برمجية متكاملة.', en: 'Designing and building scalable software systems.'} }
+                ],
+                projects: [
+                    { name: {ar: 'عالم جيمو', en: 'Gimo World'}, tag: 'Game Dev', image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80', longDesc: {ar: 'مشروع تطوير لعبة عالم مفتوح متكاملة.', en: 'Full open-world game development project.'} },
+                    { name: {ar: 'نظام ذكي', en: 'Smart System'}, tag: 'AI Tech', image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80', longDesc: {ar: 'أتمتة العمليات باستخدام الذكاء الاصطناعي.', en: 'Automating processes using AI models.'} }
+                ],
+                translations: {
+                    ar: { heroDesc: 'نحول الأفكار المعقدة إلى برمجيات ذكية وألعاب عالمية.', viewWorks: 'استعراض الأعمال', contactTitle: 'لنصنع العظمة معاً.', servicesTitle: 'ماذا نقدم؟', projectsTitle: 'أعمالنا المختارة', viewCase: 'التفاصيل' },
+                    en: { heroDesc: 'Turning complex ideas into smart software and world-class experiences.', viewWorks: 'View Projects', contactTitle: "Build Greatness Together.", servicesTitle: 'Our Services', projectsTitle: 'Featured Works', viewCase: 'Details' }
+                },
+                toggleDarkMode() { this.darkMode = !this.darkMode; localStorage.setItem('darkMode', this.darkMode); },
+                toggleLang() { this.lang = this.lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('lang', this.lang); },
+                t(key) { return this.translations[this.lang][key]; },
+                initPortfolio() {
+                    const observer = new IntersectionObserver(entries => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('active');
+                            }
+                        });
+                    }, { threshold: 0.1 });
+
+                    setTimeout(() => {
+                        this.showSplash = false;
+                        // بدء مراقبة العناصر بعد اختفاء السبلاتش
+                        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+                    }, 1200);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
